@@ -1,0 +1,57 @@
+{
+  "mean_DS_by_rank": [
+    {
+      "method": "raw_cosine",
+      "mean_DS_rank_1-5": 0.9632095693177655,
+      "mean_DS_rank_6-10": 0.9540622590353482,
+      "mean_DS_rank_11-20": 0.945830761977941,
+      "mean_DS_rank_21-40": 0.9344893647781198
+    },
+    {
+      "method": "mean_centered_cosine",
+      "mean_DS_rank_1-5": 0.5121298812511432,
+      "mean_DS_rank_6-10": 0.45122184559906503,
+      "mean_DS_rank_11-20": 0.41313718314064385,
+      "mean_DS_rank_21-40": 0.3686990905578084
+    },
+    {
+      "method": "pearson",
+      "mean_DS_rank_1-5": 0.5119922125989324,
+      "mean_DS_rank_6-10": 0.44992677546828425,
+      "mean_DS_rank_11-20": 0.4102338760005302,
+      "mean_DS_rank_21-40": 0.3648388822741386
+    }
+  ],
+  "recommendation": [
+    {
+      "method": "raw_cosine",
+      "best_k_validation": 20,
+      "validation_MAE_best": 0.9278302844973515,
+      "smallest_k_within_1pct": 10,
+      "validation_MAE_at_that_k": 0.9319439177957295,
+      "test_MAE_best_k": 0.888414454647504,
+      "test_MAE_recommended_k": 0.892649331639881,
+      "best_k_on_test": 40
+    },
+    {
+      "method": "mean_centered_cosine",
+      "best_k_validation": 20,
+      "validation_MAE_best": 0.7613556643409445,
+      "smallest_k_within_1pct": 20,
+      "validation_MAE_at_that_k": 0.7613556643409445,
+      "test_MAE_best_k": 0.7091153022214433,
+      "test_MAE_recommended_k": 0.7091153022214433,
+      "best_k_on_test": 20
+    },
+    {
+      "method": "pearson",
+      "best_k_validation": 20,
+      "validation_MAE_best": 0.7658631867390774,
+      "smallest_k_within_1pct": 20,
+      "validation_MAE_at_that_k": 0.7658631867390774,
+      "test_MAE_best_k": 0.7201509848538521,
+      "test_MAE_recommended_k": 0.7201509848538521,
+      "best_k_on_test": 40
+    }
+  ]
+}

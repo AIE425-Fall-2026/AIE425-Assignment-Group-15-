@@ -1,0 +1,36 @@
+{
+  "C_global": 18237780,
+  "C_cluster_main": 1320287,
+  "reduction_main": 92.76070333121685,
+  "factor_main": 13.813496610964132,
+  "C_relaxed_main": 10330188,
+  "relaxed_reduction_main": 43.35830347772591,
+  "imbalance": [
+    {
+      "partition": "K-means (Part 1)",
+      "C_cluster": 1320287,
+      "reduction_%": 92.76070333121685,
+      "offline_seconds": 1.9939163710000685
+    },
+    {
+      "partition": "perfectly balanced",
+      "C_cluster": 1213045,
+      "reduction_%": 93.34872446098154,
+      "offline_seconds": 1.7970729099999971
+    },
+    {
+      "partition": "skewed (one cluster = 50% of users)",
+      "C_cluster": 4882910,
+      "reduction_%": 73.2264014589495,
+      "offline_seconds": 6.053376126999979
+    }
+  ],
+  "t_global_offline_s": 21.63775805199998,
+  "kmeans_identical_to_part1": true,
+  "online_global": {
+    "similarity_s": 0.3812548750000815,
+    "prediction_s": 0.05621268400045665,
+    "MAE": 0.7091153022214433,
+    "coverage_%": 100.0
+  }
+}

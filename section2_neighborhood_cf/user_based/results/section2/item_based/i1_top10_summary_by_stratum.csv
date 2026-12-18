@@ -1,0 +1,4 @@
+stratum,candidates_positive,tied_at_1.0,top10_mean_sim,top10_mean_common_raters,top10_share_same_genre_%
+frequent,1590.625,84.5,1.0,2.0875,20.0
+medium,1634.8333333333333,132.83333333333334,1.0,2.6666666666666665,46.666666666666664
+infrequent,1475.0,410.5,1.0,3.466666666666667,20.0

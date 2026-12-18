@@ -1,0 +1,10 @@
+{
+  "recommendation": {
+    "config": "D",
+    "method": "boundary-relaxed clustering user CF (K=15, p=2, m=10)",
+    "tolerance_%": 3.0
+  },
+  "E": 1394,
+  "common_pairs": 1381,
+  "machine_factor_vs_part3": 0.5596515133822135
+}

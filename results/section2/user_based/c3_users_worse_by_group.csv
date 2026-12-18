@@ -1,0 +1,10 @@
+method,group,users,worse_k10_to_k40
+raw_cosine,high,10,3
+raw_cosine,low,10,4
+raw_cosine,medium,10,4
+mean_centered_cosine,high,10,5
+mean_centered_cosine,low,10,2
+mean_centered_cosine,medium,10,5
+pearson,high,10,6
+pearson,low,10,5
+pearson,medium,10,5

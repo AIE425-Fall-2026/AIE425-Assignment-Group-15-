@@ -1,0 +1,3 @@
+both_agree_sd,pairs,mean_abs_diff,share_big_pct
+at least one neighborhood inconsistent,2057,0.34157110897909726,2.6251823043266893
+both neighborhoods consistent (sd < 0.75),395,0.27660667434096925,1.5189873417721518

@@ -1,0 +1,71 @@
+Eligible users: 6040 (all users in training; min training ratings = 11)
+
+[Tasks 3-4]
+ K      WCSS  silhouette  iterations  min_size  max_size  kmeans_seconds
+ 5 6793.3202      0.2508          17       719      1627          0.3205
+10 4511.1713      0.2347          38       343       878          0.6361
+15 3500.0890      0.2337          55       180       569          1.4047
+20 2932.6274      0.2275          66        57       490          1.5369
+30 2260.2804      0.2304          89        36       329          2.6403
+50 1632.9289      0.2265          73        17       203          4.1470
+
+[Task 6] elbow K = 15, best-silhouette K = 5, selected K = 15
+
+[Task 7]
+ cluster  n_users  mean_rating  median_n_ratings  mean_std  silhouette                                           profile
+       0      505        3.522              32.0     1.033       0.254     average ratings, low activity, average spread
+       1      396        3.484             141.5     1.257       0.207           low ratings, high activity, high spread
+       2      542        3.771             303.5     0.931       0.218    average ratings, high activity, average spread
+       3      505        3.758              87.0     0.837       0.227     average ratings, average activity, low spread
+       4      559        3.898              95.0     1.057       0.236 average ratings, average activity, average spread
+       5      432        4.202             134.0     0.791       0.252           high ratings, high activity, low spread
+       6      356        3.228             407.0     1.039       0.203        low ratings, high activity, average spread
+       7      431        3.400             129.0     0.997       0.272     low ratings, average activity, average spread
+       8      410        3.849              29.0     1.207       0.230        average ratings, low activity, high spread
+       9      180        2.753             267.5     1.292       0.172           low ratings, high activity, high spread
+      10      367        4.375              35.0     0.682       0.274            high ratings, low activity, low spread
+      11      262        3.229              34.0     1.426       0.241            low ratings, low activity, high spread
+      12      198        2.864              37.5     1.077       0.119         low ratings, low activity, average spread
+      13      569        4.091              36.0     0.945       0.267        high ratings, low activity, average spread
+      14      328        3.766              27.0     0.761       0.222         average ratings, low activity, low spread
+
+[Tasks 8-10]
+   method  K    E    P  coverage_%    MAE   RMSE  MAE_common  global_MAE_common  target_comparisons  all_pairs_comparisons  reduction_%  similarity_s  prediction_s
+   global  0 1394 1394    100.0000 0.7091 0.9107      0.7091             0.7091              181170               18237780       0.0000        0.8958        0.1375
+clustered  5 1394 1391     99.7848 0.7203 0.9229      0.7203             0.7084               36403                3939298      78.4003        0.1674        0.0457
+clustered 10 1394 1391     99.7848 0.7386 0.9453      0.7386             0.7096               19640                1976039      89.1651        0.0902        0.0379
+clustered 15 1394 1381     99.0674 0.7421 0.9427      0.7421             0.7063               12816                1320287      92.7607        0.0511        0.0326
+clustered 20 1394 1377     98.7805 0.7525 0.9586      0.7525             0.7064               10139                1031804      94.3425        0.0376        0.0299
+clustered 30 1394 1366     97.9914 0.7475 0.9514      0.7475             0.7040                6335                 674503      96.3016        0.0197        0.0246
+clustered 50 1394 1342     96.2697 0.7934 1.0124      0.7934             0.7030                4136                 415604      97.7212        0.0118        0.0219
+
+[Control]
+ K  random_MAE_mean  random_coverage_mean_%
+ 5           0.7388                 99.7704
+10           0.7510                 99.6270
+15           0.7562                 99.2539
+20           0.7635                 98.9813
+30           0.7837                 97.9484
+50           0.7946                 95.9541
+
+[Q3.1]
+ K  random_MAE_mean  random_coverage_mean_%  random_silhouette_mean
+ 5           0.7388                 99.7704                 -0.0117
+10           0.7510                 99.6270                 -0.0239
+15           0.7562                 99.2539                 -0.0442
+20           0.7635                 98.9813                 -0.0427
+30           0.7837                 97.9484                 -0.0638
+50           0.7946                 95.9541                 -0.1022
+Targets by best K: {5: 11, 10: 6, 15: 1, 20: 3, 30: 6, 50: 3}
+Elbow distances: {5: 0.0, 10: 0.2341, 15: 0.2941, 20: 0.2933, 30: 0.2283, 50: 0.0}
+
+[Q3.2-3.4] pairs (target, user) with >= 20 common items
+             pairs  n_pairs  mean_pearson  median_pearson  negative_%
+      same cluster     5247        0.1680          0.1657     18.7726
+different clusters    48098        0.1672          0.1718     21.2587
+ user_a  user_b  cluster  pearson  co_rated  mean_a  mean_b  n_a  n_b  std_a  std_b
+   3663    3678        1   -0.587        20   3.389   3.196   72  107  1.173  1.226
+   1790    4103        1   -0.554        28   3.845   3.516  271  124  1.308  1.221
+   1790    4685        1   -0.457        20   3.845   3.134  271  142  1.308  1.176
+   3663    1311        1   -0.457        21   3.389   3.468   72  156  1.173  1.206
+   3663     610        1   -0.453        21   3.389   3.520   72  102  1.173  1.319

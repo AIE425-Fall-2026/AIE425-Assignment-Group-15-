@@ -1,0 +1,97 @@
+[full training] fitted: 800167 ratings, 6040 users, 3706 items
+
+[Task 1] All item pairs with at least one common rater: 5337808; percentiles 10/25/50/75/90/99 of common raters = 1, 2, 8, 24, 60, 221, max = 1520
+Target-item pairs: 65532; mean common raters = 41.6, median = 14; pairs with 1-2 common raters = 16.7%
+Are the thresholds meaningful for the item overlap?
+ beta  share_pairs_co_ge_beta_%  share_target_pairs_co_ge_beta_%  mean_discount_factor_target_pairs
+    5                    62.286                           73.212                              0.849
+   10                    44.981                           57.613                              0.740
+   20                    29.010                           42.552                              0.611
+   40                    15.915                           29.128                              0.479
+
+[Tasks 2-3] Top-10 similar items before and after discounting (mean over the 20 target items)
+ beta  replaced_%  co_before  co_after  sim_before  sim_after
+    5        91.0      2.675     6.365         1.0      0.865
+   10        99.0      2.675    13.950         1.0      0.730
+   20       100.0      2.675    33.890         1.0      0.624
+   40       100.0      2.675    69.860         1.0      0.561
+By item group:
+   stratum  beta  replaced_%  co_before  co_after  sim_before  sim_after
+  frequent     5      88.750      2.088     6.362         1.0      0.827
+  frequent    10      98.750      2.088    15.388         1.0      0.678
+  frequent    20     100.000      2.088    53.625         1.0      0.570
+  frequent    40     100.000      2.088   119.988         1.0      0.492
+infrequent     5      90.000      3.467     5.750         1.0      0.905
+infrequent    10      98.333      3.467    10.483         1.0      0.772
+infrequent    20     100.000      3.467    14.833         1.0      0.651
+infrequent    40     100.000      3.467    15.367         1.0      0.641
+    medium     5      95.000      2.667     6.983         1.0      0.874
+    medium    10     100.000      2.667    15.500         1.0      0.757
+    medium    20     100.000      2.667    26.633         1.0      0.668
+    medium    40     100.000      2.667    57.517         1.0      0.573
+Undiscounted top-10: mean |item mean - target item mean| = 0.494
+
+Validation split (seed 425): training subset = 640134, validation = 160033; validation pairs of the target items = 1868
+[training subset (80% of the training data)] fitted: 640134 ratings, 6040 users, 3668 items
+[Task 4] Validation metrics
+setting    E    P  coverage_%    MAE   RMSE  mean_neighbors  common_pairs  MAE_common  RMSE_common
+   none 1868 1868       100.0 0.7532 0.9657          9.9518          1868      0.7532       0.9657
+     b5 1868 1868       100.0 0.7341 0.9394          9.9518          1868      0.7341       0.9394
+    b10 1868 1868       100.0 0.7286 0.9348          9.9518          1868      0.7286       0.9348
+    b20 1868 1868       100.0 0.7219 0.9293          9.9518          1868      0.7219       0.9293
+    b40 1868 1868       100.0 0.7179 0.9242          9.9518          1868      0.7179       0.9242
+Selected on validation data: b40 (validation MAE 0.7179 vs 0.7532 undiscounted)
+
+Check against Case study 1: 2452 pairs, max |undiscounted prediction - Case study 1 prediction| = 1.33e-15
+[Task 4] Test metrics (|E| = 2452 eligible pairs of the 20 target items)
+setting    E    P  coverage_%    MAE   RMSE  mean_neighbors  common_pairs  MAE_common  RMSE_common
+   none 2452 2452       100.0 0.7374 0.9373          9.9694          2452      0.7374       0.9373
+     b5 2452 2452       100.0 0.7248 0.9261          9.9694          2452      0.7248       0.9261
+    b10 2452 2452       100.0 0.7201 0.9224          9.9694          2452      0.7201       0.9224
+    b20 2452 2452       100.0 0.7191 0.9217          9.9694          2452      0.7191       0.9217
+    b40 2452 2452       100.0 0.7113 0.9125          9.9694          2452      0.7113       0.9125
+At b40: improved 37.2%, worsened 33.4% of the 2452 pairs predicted both ways; pairs that lose their prediction: 0
+
+[Task 5] Identical eligible test pairs (|E| = 2452); common pairs = 2452
+                           scope                                              method    E    P  coverage_%    MAE   RMSE
+             own predicted pairs               item-based adjusted cosine, b40, k=10 2452 2452       100.0 0.7113 0.9125
+common pairs of all four methods               item-based adjusted cosine, b40, k=10 2452 2452       100.0 0.7113 0.9125
+             own predicted pairs      item-based adjusted cosine, undiscounted, k=10 2452 2452       100.0 0.7374 0.9373
+common pairs of all four methods      item-based adjusted cosine, undiscounted, k=10 2452 2452       100.0 0.7374 0.9373
+             own predicted pairs      user-based mean-centered cosine, beta=40, k=20 2452 2452       100.0 0.7049 0.9009
+common pairs of all four methods      user-based mean-centered cosine, beta=40, k=20 2452 2452       100.0 0.7049 0.9009
+             own predicted pairs user-based mean-centered cosine, undiscounted, k=10 2452 2452       100.0 0.7666 0.9681
+common pairs of all four methods user-based mean-centered cosine, undiscounted, k=10 2452 2452       100.0 0.7666 0.9681
+
+[Task 6] Effect of discounting by item group (common pairs)
+   stratum setting  pairs  coverage_none_%  coverage_after_%  common_pairs  MAE_before  MAE_after  MAE_change  improved_%  worsened_%
+  frequent      b5   1933            100.0             100.0          1933      0.7268     0.7183     -0.0084     10.7605      8.7429
+  frequent     b10   1933            100.0             100.0          1933      0.7268     0.7129     -0.0139     17.5375     15.0026
+  frequent     b20   1933            100.0             100.0          1933      0.7268     0.7098     -0.0170     25.0905     24.4697
+  frequent     b40   1933            100.0             100.0          1933      0.7268     0.7003     -0.0264     35.0750     30.3156
+infrequent      b5     44            100.0             100.0            44      0.7347     0.7317     -0.0030     50.0000     50.0000
+infrequent     b10     44            100.0             100.0            44      0.7347     0.7100     -0.0247     52.2727     47.7273
+infrequent     b20     44            100.0             100.0            44      0.7347     0.7854      0.0507     40.9091     59.0909
+infrequent     b40     44            100.0             100.0            44      0.7347     0.7862      0.0515     43.1818     56.8182
+    medium      b5    475            100.0             100.0           475      0.7808     0.7504     -0.0304     26.5263     23.3684
+    medium     b10    475            100.0             100.0           475      0.7808     0.7503     -0.0305     30.9474     31.1579
+    medium     b20    475            100.0             100.0           475      0.7808     0.7510     -0.0298     39.1579     37.8947
+    medium     b40    475            100.0             100.0           475      0.7808     0.7492     -0.0316     45.2632     43.7895
+Spearman correlation between the number of training ratings of an item and the MAE change (negative = discounting helps popular items more):
+  b5: 0.431
+  b10: 0.210
+  b20: 0.120
+  b40: 0.032
+
+Largest errors of the selected configuration:
+ user  item    stratum  rating  pred_b40  abs_error  nb_b40  co_b40
+  840  1258   frequent       1     4.794      3.794      10 347.400
+ 1389   357   frequent       1     4.707      3.707      10 274.800
+ 2628  1245     medium       1     4.594      3.594      10 151.600
+ 2102  1258   frequent       1     4.396      3.396      10 374.900
+ 3558  1356   frequent       1     4.306      3.306      10 586.600
+ 5089  1094   frequent       1     4.292      3.292      10 252.700
+ 4393  1094   frequent       1     4.260      3.260       9 317.778
+ 1303  2686     medium       1     4.195      3.195      10 143.800
+ 3229  3736 infrequent       1     4.174      3.174      10  17.800
+ 5634   357   frequent       1     4.159      3.159      10 338.500

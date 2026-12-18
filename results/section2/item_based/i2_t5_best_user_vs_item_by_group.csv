@@ -1,0 +1,13 @@
+stratum,method,E,coverage_%,common_pairs,MAE_common
+frequent,"item-based adjusted cosine, b40, k=10",1933,100.0,1933,0.700340080646506
+frequent,"item-based adjusted cosine, undiscounted, k=10",1933,100.0,1933,0.7267789987340101
+frequent,"user-based mean-centered cosine, beta=40, k=20",1933,100.0,1933,0.694503427593932
+frequent,"user-based mean-centered cosine, undiscounted, k=10",1933,100.0,1933,0.7648554701292932
+infrequent,"item-based adjusted cosine, b40, k=10",44,100.0,44,0.7862090357914991
+infrequent,"item-based adjusted cosine, undiscounted, k=10",44,100.0,44,0.7346870544371753
+infrequent,"user-based mean-centered cosine, beta=40, k=20",44,100.0,44,0.7242506092827036
+infrequent,"user-based mean-centered cosine, undiscounted, k=10",44,100.0,44,0.7692652332413247
+medium,"item-based adjusted cosine, b40, k=10",475,100.0,475,0.7491922423130913
+medium,"item-based adjusted cosine, undiscounted, k=10",475,100.0,475,0.7808040696942505
+medium,"user-based mean-centered cosine, beta=40, k=20",475,100.0,475,0.745298172340159
+medium,"user-based mean-centered cosine, undiscounted, k=10",475,100.0,475,0.7735332740711394

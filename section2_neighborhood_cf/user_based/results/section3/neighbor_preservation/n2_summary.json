@@ -1,0 +1,10 @@
+{
+  "K_main": 15,
+  "beta": 40,
+  "k": 20,
+  "avg_NP10": 0.08666666666666668,
+  "spearman_NP_MAEcluster": 0.29939460519369215,
+  "spearman_NP_MAEincrease": 0.02319764495447494,
+  "selected_p": 2,
+  "selected_m": 10
+}

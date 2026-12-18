@@ -1,0 +1,7 @@
+scope,method,E,P,coverage_%,MAE,RMSE
+each method on its own predicted pairs,"item-based (adjusted cosine, k=10)",2452,2452,100.0,0.7373866101357447,0.9372681613707311
+each method on its own predicted pairs,"user-based best (mc, beta=40, k=20)",2452,2452,100.0,0.7048771550608014,0.9009210959729596
+each method on its own predicted pairs,user-based mc undiscounted (k=10),2452,2452,100.0,0.7666156603614734,0.9681480752032023
+common pairs (all three methods),"item-based (adjusted cosine, k=10)",2452,2452,100.0,0.7373866101357447,0.9372681613707311
+common pairs (all three methods),"user-based best (mc, beta=40, k=20)",2452,2452,100.0,0.7048771550608014,0.9009210959729596
+common pairs (all three methods),user-based mc undiscounted (k=10),2452,2452,100.0,0.7666156603614734,0.9681480752032023

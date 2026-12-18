@@ -1,0 +1,64 @@
+{
+  "raw_records": 1000209,
+  "clean_records": 1000209,
+  "m": 6040,
+  "n": 3706,
+  "Nr": 1000209,
+  "density": 4.468362562231285,
+  "sparsity": 95.53163743776871,
+  "distribution_shape": "neither J- nor U-shaped: unimodal, peak at 4, left (negatively) skewed",
+  "skewness": -0.553609887494005,
+  "top10pct_items": 371,
+  "top10pct_share": 44.45410909119994,
+  "bottom50pct_items_share": 7.630405245303732,
+  "categories": {
+    "users": {
+      "strict": 1691,
+      "moderate": 2395,
+      "generous": 1954
+    },
+    "mean_avg": {
+      "strict": 3.1727,
+      "moderate": 3.7097,
+      "generous": 4.1527
+    },
+    "mean_n": {
+      "strict": 228.3134,
+      "moderate": 163.367,
+      "generous": 114.0568
+    },
+    "median_n": {
+      "strict": 137.0,
+      "moderate": 99.0,
+      "generous": 71.0
+    },
+    "total_ratings": {
+      "strict": 386078,
+      "moderate": 391264,
+      "generous": 222867
+    },
+    "user_share_%": {
+      "strict": 27.9967,
+      "moderate": 39.6523,
+      "generous": 32.351
+    },
+    "rating_share_%": {
+      "strict": 38.5997,
+      "moderate": 39.1182,
+      "generous": 22.282
+    }
+  },
+  "pearson_log": -0.21747822279715828,
+  "pearson_raw": -0.24229279145074165,
+  "spearman": -0.2093185682133562,
+  "slope_per_decade": -0.21721884143996426,
+  "q11_mean_pair_pearson": 0.1546966362040709,
+  "q11_share_r_below_02": 55.300000000000004,
+  "q11_share_r_negative": 24.833333333333332,
+  "q12_cos": 0.6478873239436619,
+  "q12_pearson": -0.8939393939393938,
+  "q13_items_avg5": 10,
+  "q13_items_avg5_le2": 9,
+  "q13_ci_n2": 1.5482241686732958,
+  "q13_ci_n500": 0.0979182940305665
+}

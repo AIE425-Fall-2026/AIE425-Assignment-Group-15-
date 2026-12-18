@@ -1,0 +1,21 @@
+item,stratum,title,n_train_ratings,n_test_pairs
+357,frequent,Four Weddings and a Funeral (1994),972,261
+736,frequent,Twister (1996),889,221
+969,frequent,"African Queen, The (1951)",842,215
+1094,frequent,"Crying Game, The (1992)",995,234
+1258,frequent,"Shining, The (1980)",869,218
+1356,frequent,Star Trek: First Contact (1996),1051,259
+2699,frequent,Arachnophobia (1990),1096,271
+2985,frequent,Robocop (1987),975,254
+355,medium,"Flintstones, The (1994)",201,66
+412,medium,"Age of Innocence, The (1993)",241,54
+1245,medium,Miller's Crossing (1990),288,70
+2139,medium,"Secret of NIMH, The (1982)",291,78
+2686,medium,"Red Violin, The (Le Violon rouge) (1998)",446,137
+3156,medium,Bicentennial Man (1999),313,70
+269,infrequent,My Crazy Life (Mi vida loca) (1993),44,11
+808,infrequent,Alaska (1996),35,8
+3318,infrequent,Deterrence (1998),37,11
+3403,infrequent,Raise the Titanic (1980),27,5
+3736,infrequent,"Big Carnival, The (1951)",35,4
+3797,infrequent,"In Crowd, The (2000)",24,5

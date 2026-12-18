@@ -1,0 +1,6 @@
+{
+  "top10_genre_jaccard": 0.14266666666666666,
+  "common_pairs": 2452,
+  "big_diff_pairs": 60,
+  "mean_abs_diff": 0.33110579426373815
+}

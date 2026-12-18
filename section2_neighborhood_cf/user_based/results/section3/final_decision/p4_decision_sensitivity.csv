@@ -1,0 +1,6 @@
+accuracy_tolerance_%,eligible,choice,choice_method
+1.0,A,A,global user-based CF
+2.0,A,A,global user-based CF
+3.0,"A,D",D,"boundary-relaxed clustering user CF (K=15, p=2, m=10)"
+5.0,"A,B,D",D,"boundary-relaxed clustering user CF (K=15, p=2, m=10)"
+10.0,"A,B,C,D",C,strict clustering user CF (K=15)

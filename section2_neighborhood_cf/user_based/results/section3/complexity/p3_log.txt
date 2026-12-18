@@ -1,0 +1,138 @@
+Settings: K = 15, beta = 40, k = 20, relaxation p = 2, m = 10
+Users m = 6040, items = 3706, training ratings = 800167; loading + matrix build = 0.41 s
+
+[Tasks 1-4] C_global = m(m-1)/2 = 6040*6039/2 = 18,237,780
+ K  C_cluster  reduction_%  factor_Cglobal/Ccluster  C_relaxed  relaxed_reduction_%  factor_Cglobal/Crelaxed  C_relaxed_exact_user_pairs
+ 5    3939298       78.400                    4.630   18237780                0.000                    1.000                    14346088
+10    1976039       89.165                    9.229   12257382               32.791                    1.488                     8313011
+15    1320287       92.761                   13.813   10330188               43.358                    1.765                     5703514
+20    1031804       94.342                   17.676    8513131               53.321                    2.142                     4481764
+30     674503       96.302                   27.039    6365178               65.099                    2.865                     3031817
+50     415604       97.721                   43.883    4260804               76.637                    4.280                     1875129
+
+[Task 7] Dense 64-bit similarity matrices (full square blocks, as stored)
+ K  memory_global_MB  memory_cluster_MB  memory_relaxed_MB  memory_global_triangle_MB  memory_cluster_triangle_MB
+ 5            278.33              60.15             278.33                     139.14                       30.05
+10            278.33              30.20             187.08                     139.14                       15.08
+15            278.33              20.19             157.67                     139.14                       10.07
+20            278.33              15.79             129.95                     139.14                        7.87
+30            278.33              10.34              97.17                     139.14                        5.15
+50            278.33               6.39              65.06                     139.14                        3.17
+
+[Task 5A] Offline similarity computation (all users), best of 3; DS stored as 64-bit floats
+global: 21.64 s, measured DS memory = 278.3 MB
+K = 5: strict 4.815 s (60.2 MB), relaxed 14.555 s (169.2 MB)
+K = 10: strict 2.948 s (30.2 MB), relaxed 10.107 s (108.6 MB)
+K = 15: strict 1.919 s (20.2 MB), relaxed 8.263 s (88.9 MB)
+K = 20: strict 1.457 s (15.8 MB), relaxed 6.739 s (72.9 MB)
+K = 30: strict 1.004 s (10.3 MB), relaxed 5.526 s (53.8 MB)
+K = 50: strict 0.843 s (6.4 MB), relaxed 4.258 s (35.7 MB)
+
+[Task 5B] Online prediction for the 30 target users (1394 test pairs), median of 5 runs
+ method  K  target_comparisons  similarity_s  prediction_s  total_online_s  coverage_%    MAE   RMSE
+ global  0              181170        0.3813        0.0562          0.4375    100.0000 0.7091 0.9107
+ strict  5               36403        0.0655        0.0181          0.0836     99.7848 0.7203 0.9229
+relaxed  5              116756        0.2603        0.0524          0.3127     99.9283 0.7129 0.9123
+ strict 10               19640        0.0403        0.0177          0.0579     99.7848 0.7386 0.9453
+relaxed 10               59838        0.1593        0.0356          0.1948     99.8565 0.7198 0.9177
+ strict 15               12816        0.0386        0.0161          0.0546     99.0674 0.7421 0.9427
+relaxed 15               39514        0.1075        0.0295          0.1370     99.8565 0.7266 0.9242
+ strict 20               10139        0.0280        0.0156          0.0436     98.7805 0.7525 0.9586
+relaxed 20               30168        0.0795        0.0252          0.1047     99.7131 0.7307 0.9323
+ strict 30                6335        0.0136        0.0131          0.0267     97.9914 0.7475 0.9514
+relaxed 30               19712        0.0385        0.0208          0.0593     99.7848 0.7299 0.9326
+ strict 50                4136        0.0068        0.0101          0.0169     96.2697 0.7934 1.0124
+relaxed 50               12188        0.0195        0.0158          0.0353     99.2826 0.7429 0.9464
+
+Consistency with Part 1 / Part 2 results (relaxed reference = Part 2):
+     method  MAE_part1  MAE_part3  coverage_part1  coverage_part3  same
+     global     0.7091     0.7091        100.0000        100.0000  True
+  strict_K5     0.7203     0.7203         99.7848         99.7848  True
+ strict_K10     0.7386     0.7386         99.7848         99.7848  True
+ strict_K15     0.7421     0.7421         99.0674         99.0674  True
+ strict_K20     0.7525     0.7525         98.7805         98.7805  True
+ strict_K30     0.7475     0.7475         97.9914         97.9914  True
+ strict_K50     0.7934     0.7934         96.2697         96.2697  True
+relaxed_K15     0.7266     0.7266         99.8565         99.8565  True
+
+K-means re-run (Part 1 code, seed 425) - time and reproducibility:
+ K  kmeans_s  labels_identical_to_part1
+ 5     0.114                       True
+10     0.264                       True
+15     0.420                       True
+20     0.541                       True
+30     0.786                       True
+50     1.082                       True
+
+[Task 10] Offline versus online (loading + matrix build, common to all methods = 0.41 s, features + Z-score = 0.163 s)
+ method  K  features_zscore_s  kmeans_s  centroids_s  similarity_blocks_s  offline_total_s  online_on_the_fly_ms_per_prediction  online_precomputed_ms_per_prediction  offline_reduction_vs_global_%
+ global  0             0.0000    0.0000       0.0000              21.6378          21.6378                               0.3138                                0.0301                         0.0000
+ strict  5             0.1633    0.1137       0.0000               4.8146           5.0915                               0.0600                                   NaN                        76.4692
+relaxed  5             0.1633    0.1137       0.0001              14.5550          14.8320                               0.2243                                   NaN                        31.4533
+ strict 10             0.1633    0.2643       0.0000               2.9483           3.3759                               0.0416                                   NaN                        84.3982
+relaxed 10             0.1633    0.2643       0.0002              10.1072          10.5347                               0.1398                                   NaN                        51.3131
+ strict 15             0.1633    0.4202       0.0000               1.9190           2.5025                               0.0392                                0.0088                        88.4344
+relaxed 15             0.1633    0.4202       0.0002               8.2628           8.8462                               0.0983                                0.0162                        59.1166
+ strict 20             0.1633    0.5412       0.0000               1.4573           2.1618                               0.0313                                   NaN                        90.0091
+relaxed 20             0.1633    0.5412       0.0002               6.7391           7.4436                               0.0751                                   NaN                        65.5992
+ strict 30             0.1633    0.7862       0.0000               1.0044           1.9538                               0.0191                                   NaN                        90.9704
+relaxed 30             0.1633    0.7862       0.0003               5.5259           6.4753                               0.0426                                   NaN                        70.0739
+ strict 50             0.1633    1.0824       0.0000               0.8434           2.0891                               0.0121                                   NaN                        90.3451
+relaxed 50             0.1633    1.0824       0.0005               4.2581           5.5037                               0.0253                                   NaN                        74.5642
+
+[Task 6] Theoretical versus measured reductions (K = 15)
+ method                                                          measure  reduction_%
+ strict                                theoretical all-pairs comparisons        92.76
+ strict        comparisons for the 30 targets (incl. centroid distances)        92.93
+ strict                          measured offline similarity-matrix time        91.13
+ strict                     measured online similarity time (30 targets)        89.88
+ strict                     measured online prediction time (30 targets)        71.43
+ strict                          measured online total time (30 targets)        87.51
+ strict measured end-to-end (load + features + K-means + offline blocks)        86.78
+relaxed                                theoretical all-pairs comparisons        43.36
+relaxed        comparisons for the 30 targets (incl. centroid distances)        77.94
+relaxed                          measured offline similarity-matrix time        61.81
+relaxed                     measured online similarity time (30 targets)        71.80
+relaxed                     measured online prediction time (30 targets)        47.56
+relaxed                          measured online total time (30 targets)        68.69
+relaxed measured end-to-end (load + features + K-means + offline blocks)        58.01
+
+[Task 8] Cluster imbalance with K = 15
+                          partition  K  min_size  max_size  size_CV  C_cluster  reduction_%  offline_seconds  measured_time_reduction_%  memory_MB  mean_candidates_per_target  expected_candidates_random_user
+                   K-means (Part 1) 15       180       569    0.297    1320287       92.761            1.994                     90.785     20.192                     427.200                          437.181
+                 perfectly balanced 15       398       403    0.003    1213045       93.349            1.797                     91.695     18.556                     401.667                          401.671
+skewed (one cluster = 50% of users) 15       215      3020    1.737    4882910       73.226            6.053                     72.024     74.553                    1429.833                         1616.858
+Largest 3 clusters hold 27.6% of users and 35.2% of the comparisons
+
+[Task 9] Effect of K
+ K  reduction_%  strict_offline_s  strict_online_total_s  strict_MAE  strict_coverage_%  relaxed_reduction_%  relaxed_MAE  relaxed_coverage_%  kmeans_s
+ 5      78.4003            4.8146                 0.0836      0.7203            99.7848               0.0000       0.7129             99.9283    0.1137
+10      89.1651            2.9483                 0.0579      0.7386            99.7848              32.7913       0.7198             99.8565    0.2643
+15      92.7607            1.9190                 0.0546      0.7421            99.0674              43.3583       0.7266             99.8565    0.4202
+20      94.3425            1.4573                 0.0436      0.7525            98.7805              53.3215       0.7307             99.7131    0.5412
+30      96.3016            1.0044                 0.0267      0.7475            97.9914              65.0989       0.7299             99.7848    0.7862
+50      97.7212            0.8434                 0.0169      0.7934            96.2697              76.6375       0.7429             99.2826    1.0824
+
+[Q3.12] Subsamples of m users (seed 425): global block versus K-means (K = 15) + cluster blocks
+   m  C_global  C_cluster  theoretical_reduction_%  global_similarity_s  cluster_similarity_s  kmeans_s  clustered_total_s  clustering_cheaper  net_saving_s
+ 150     11175        867                  92.2416               0.0184                0.0052    0.0085             0.0137                True        0.0047
+ 300     44850       3254                  92.7447               0.0683                0.0140    0.0118             0.0258                True        0.0425
+ 600    179700      12645                  92.9633               0.2451                0.0386    0.0345             0.0731                True        0.1720
+1200    719400      51162                  92.8882               0.8811                0.1125    0.0420             0.1545                True        0.7265
+2400   2878800     212479                  92.6192               3.4758                0.4031    0.1091             0.5123                True        2.9635
+6040  18237780    1320287                  92.7607              23.2538                1.9980    0.4875             2.4856                True       20.7682
+
+[Q3.12] On-the-fly CF: one-off clustering overhead (features + Z-score + K-means + centroids) versus saving per served user
+ method  K  one_off_overhead_s  online_saving_per_target_user_s  break_even_users  MAE_change_vs_global  coverage_change_pp
+ strict  5              0.2770                           0.0118           23.4813                0.0112             -0.2152
+relaxed  5              0.2771                           0.0042           66.6066                0.0038             -0.0717
+ strict 10              0.4276                           0.0127           33.8000                0.0294             -0.2152
+relaxed 10              0.4278                           0.0081           52.8893                0.0107             -0.1435
+ strict 15              0.5835                           0.0128           45.7227                0.0330             -0.9326
+relaxed 15              0.5837                           0.0100           58.2740                0.0175             -0.1435
+ strict 20              0.7045                           0.0131           53.6597                0.0433             -1.2195
+relaxed 20              0.7047                           0.0111           63.5322                0.0216             -0.2869
+ strict 30              0.9494                           0.0137           69.3347                0.0384             -2.0086
+relaxed 30              0.9497                           0.0126           75.3504                0.0208             -0.2152
+ strict 50              1.2457                           0.0140           88.8557                0.0843             -3.7303
+relaxed 50              1.2461                           0.0134           92.9567                0.0338             -0.7174

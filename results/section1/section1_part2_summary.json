@@ -1,0 +1,8 @@
+{
+  "pairs": 175361,
+  "mean_co": 19.67445441118607,
+  "median_co": 11.0,
+  "pearson_cos_jaccard": -0.13662540253066097,
+  "spearman_cos_jaccard": -0.2858608453778711,
+  "task7_pairs": 3700
+}

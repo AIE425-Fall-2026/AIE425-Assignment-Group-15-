@@ -1,0 +1,107 @@
+Best user-based reference (Part 1): mean-centered cosine, beta = 40, k = 20
+Train = 800167, test = 200042, users = 6040, items = 3706
+
+[Task 2] 20 target items
+ item    stratum                                    title  n_train_ratings  n_test_pairs
+  357   frequent       Four Weddings and a Funeral (1994)              972           261
+  736   frequent                           Twister (1996)              889           221
+  969   frequent                African Queen, The (1951)              842           215
+ 1094   frequent                  Crying Game, The (1992)              995           234
+ 1258   frequent                      Shining, The (1980)              869           218
+ 1356   frequent          Star Trek: First Contact (1996)             1051           259
+ 2699   frequent                     Arachnophobia (1990)             1096           271
+ 2985   frequent                           Robocop (1987)              975           254
+  355     medium                  Flintstones, The (1994)              201            66
+  412     medium             Age of Innocence, The (1993)              241            54
+ 1245     medium                 Miller's Crossing (1990)              288            70
+ 2139     medium               Secret of NIMH, The (1982)              291            78
+ 2686     medium Red Violin, The (Le Violon rouge) (1998)              446           137
+ 3156     medium                  Bicentennial Man (1999)              313            70
+  269 infrequent      My Crazy Life (Mi vida loca) (1993)               44            11
+  808 infrequent                            Alaska (1996)               35             8
+ 3318 infrequent                        Deterrence (1998)               37            11
+ 3403 infrequent                 Raise the Titanic (1980)               27             5
+ 3736 infrequent                 Big Carnival, The (1951)               35             4
+ 3797 infrequent                     In Crowd, The (2000)               24             5
+
+[Tasks 3-4] Top-10 similar items, average over the target items of each group
+            candidates_positive  tied_at_1.0  top10_mean_sim  top10_mean_common_raters  top10_share_same_genre_%
+stratum                                                                                                         
+frequent               1590.625       84.500             1.0                     2.088                    20.000
+medium                 1634.833      132.833             1.0                     2.667                    46.667
+infrequent             1475.000      410.500             1.0                     3.467                    20.000
+Mean genre overlap (Jaccard) between a target item and its top-10 similar items: 0.143; share of similar items with at least one common genre: 28.0%
+
+[Task 5] Eligible test pairs (all test ratings of the 20 target items): 2452 from 1765 users
+Predictions finished for 1765 users
+
+[Task 6] Comparison (|E| = 2452 eligible pairs; common pairs = 2452)
+                                 scope                              method    E    P  coverage_%    MAE   RMSE
+each method on its own predicted pairs  item-based (adjusted cosine, k=10) 2452 2452       100.0 0.7374 0.9373
+each method on its own predicted pairs user-based best (mc, beta=40, k=20) 2452 2452       100.0 0.7049 0.9009
+each method on its own predicted pairs   user-based mc undiscounted (k=10) 2452 2452       100.0 0.7666 0.9681
+      common pairs (all three methods)  item-based (adjusted cosine, k=10) 2452 2452       100.0 0.7374 0.9373
+      common pairs (all three methods) user-based best (mc, beta=40, k=20) 2452 2452       100.0 0.7049 0.9009
+      common pairs (all three methods)   user-based mc undiscounted (k=10) 2452 2452       100.0 0.7666 0.9681
+By item group (common pairs):
+   stratum                              method    E    P  coverage_%  common_pairs  MAE_common  RMSE_common
+  frequent  item-based (adjusted cosine, k=10) 1933 1933       100.0          1933      0.7268       0.9285
+  frequent user-based best (mc, beta=40, k=20) 1933 1933       100.0          1933      0.6945       0.8934
+  frequent   user-based mc undiscounted (k=10) 1933 1933       100.0          1933      0.7649       0.9665
+infrequent  item-based (adjusted cosine, k=10)   44   44       100.0            44      0.7347       0.9507
+infrequent user-based best (mc, beta=40, k=20)   44   44       100.0            44      0.7243       0.9608
+infrequent   user-based mc undiscounted (k=10)   44   44       100.0            44      0.7693       0.9888
+    medium  item-based (adjusted cosine, k=10)  475  475       100.0           475      0.7808       0.9707
+    medium user-based best (mc, beta=40, k=20)  475  475       100.0           475      0.7453       0.9252
+    medium   user-based mc undiscounted (k=10)  475  475       100.0           475      0.7735       0.9729
+
+[Task 7] Pairs predicted by both methods: 2452; mean |difference| = 0.331; median = 0.272; Pearson correlation of the two predictions = 0.827
+Pairs with |difference| >= 1.0 star: 60 (2.4%); closer to the true rating: user-based 43, item-based 17
+Difference by item group:
+             pairs  mean_abs_diff  share_big_%
+stratum                                       
+frequent    1933.0          0.325        2.121
+infrequent    44.0          0.395        6.818
+medium       475.0          0.349        3.368
+Ten largest differences:
+ user  item    stratum  rating  pred_item  pred_user_best   diff     closer
+ 1069  2699   frequent       3      3.807           2.269  1.538 user-based
+ 4161  3797 infrequent       2      2.700           1.203  1.497 item-based
+ 3959  3797 infrequent       1      3.193           1.768  1.426 user-based
+ 4979  2699   frequent       4      1.207           2.594 -1.387 user-based
+ 6036  1258   frequent       4      2.975           4.359 -1.384 user-based
+ 1141  2699   frequent       3      1.796           3.176 -1.379 user-based
+ 3669  1258   frequent       5      4.902           3.537  1.365 item-based
+ 2030  3156     medium       3      3.798           2.438  1.361 user-based
+ 5517  1258   frequent       3      3.471           4.831 -1.360 item-based
+  731   355     medium       3      3.797           2.439  1.359 user-based
+
+[Task 8] Association of |item-based - user-based| with pair characteristics (Spearman)
+                  family        feature  spearman_with_abs_diff  mean_all_pairs  mean_big_diff_pairs  mean_small_diff_pairs
+    user rating behavior      user_mean                  -0.130           3.610                3.374                  3.656
+    user rating behavior        user_sd                   0.160           1.006                1.162                  0.981
+    user rating behavior   user_n_train                   0.078         283.398              419.383                264.720
+    user rating behavior user_mean_dist                   0.008           0.330                0.451                  0.325
+            item overlap   item_n_train                  -0.017         825.471              746.117                837.967
+            item overlap     ib_mean_co                  -0.162         188.828               99.642                205.354
+            item overlap     ub_mean_co                   0.074          66.232               89.509                 63.538
+neighborhood composition        ib_n_nb                  -0.019           9.969                9.767                  9.976
+neighborhood composition        ub_n_nb                  -0.053          19.997               19.900                 20.000
+neighborhood composition    ib_mean_sim                   0.112           0.425                0.546                  0.409
+neighborhood composition      ub_mean_w                   0.022           0.458                0.461                  0.457
+neighborhood composition      ib_dev_sd                   0.155           0.841                1.033                  0.806
+neighborhood composition      ub_dev_sd                   0.033           0.827                0.830                  0.822
+Difference when the neighbors' deviations are consistent or not:
+                            both_agree_sd  pairs  mean_abs_diff  share_big_pct
+   at least one neighborhood inconsistent   2057          0.342          2.625
+both neighborhoods consistent (sd < 0.75)    395          0.277          1.519
+By user activity (terciles of the number of training ratings):
+  user_group  pairs  mean_abs_diff  MAE_item  MAE_user  mean_user_n  mean_item_nb_common_raters  mean_item_nb_similarity
+ light users    822          0.307     0.711     0.699       79.708                     248.930                    0.337
+medium users    819          0.317     0.723     0.719      222.817                     196.458                    0.410
+ heavy users    811          0.370     0.779     0.697      551.031                     120.206                    0.530
+By item-neighborhood size:
+                           ib_few  pairs  mean_abs_diff
+     item neighborhood < 10 items     23           0.44
+item neighborhood full (10 items)   2429           0.33
+Worked examples of large differences saved to i1_large_difference_examples.txt

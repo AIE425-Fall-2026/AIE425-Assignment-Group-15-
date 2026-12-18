@@ -1,0 +1,10 @@
+stratum,method,E,P,coverage_%,common_pairs,MAE_common,RMSE_common
+frequent,"item-based (adjusted cosine, k=10)",1933,1933,100.0,1933,0.7267789987340101,0.9285483989594855
+frequent,"user-based best (mc, beta=40, k=20)",1933,1933,100.0,1933,0.694503427593932,0.8934351097308755
+frequent,user-based mc undiscounted (k=10),1933,1933,100.0,1933,0.764855470129293,0.9664987347360006
+infrequent,"item-based (adjusted cosine, k=10)",44,44,100.0,44,0.7346870544371753,0.9507342774519635
+infrequent,"user-based best (mc, beta=40, k=20)",44,44,100.0,44,0.7242506092827037,0.9607795084136082
+infrequent,user-based mc undiscounted (k=10),44,44,100.0,44,0.7692652332413246,0.9887514522975461
+medium,"item-based (adjusted cosine, k=10)",475,475,100.0,475,0.7808040696942505,0.9707341265501527
+medium,"user-based best (mc, beta=40, k=20)",475,475,100.0,475,0.745298172340159,0.9252023631679314
+medium,user-based mc undiscounted (k=10),475,475,100.0,475,0.7735332740711394,0.9729137449642147

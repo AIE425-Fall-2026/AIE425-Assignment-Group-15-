@@ -1,0 +1,15 @@
+method,measure,reduction_%
+strict,theoretical all-pairs comparisons,92.76070333121685
+strict,comparisons for the 30 targets (incl. centroid distances),92.92598112270242
+strict,measured offline similarity-matrix time,91.13102041168864
+strict,measured online similarity time (30 targets),89.88347230981297
+strict,measured online prediction time (30 targets),71.43048533398982
+strict,measured online total time (30 targets),87.51234351547143
+strict,measured end-to-end (load + features + K-means + offline blocks),86.78218282443552
+relaxed,theoretical all-pairs comparisons,43.35830347772591
+relaxed,comparisons for the 30 targets (incl. centroid distances),77.9411602362422
+relaxed,measured offline similarity-matrix time,61.81322489999699
+relaxed,measured online similarity time (30 targets),71.80023940669477
+relaxed,measured online prediction time (30 targets),47.561096709474306
+relaxed,measured online total time (30 targets),68.68561469716481
+relaxed,measured end-to-end (load + features + K-means + offline blocks),58.01214410919356

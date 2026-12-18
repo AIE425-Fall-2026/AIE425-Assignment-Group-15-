@@ -1,0 +1,16 @@
+{
+  "mean_overlap_raw_mc": 2.6,
+  "mean_overlap_raw_pe": 4.066666666666666,
+  "mean_overlap_mc_pe": 0.0,
+  "n_targets_substantial_change": 30,
+  "q21_cos": 0.9756097560975608,
+  "q21_pearson": -1.0,
+  "q21_real_pairs": 1224,
+  "q22_share_raw_better": 41.03299856527977,
+  "q22_share_mc_better": 58.96700143472023,
+  "q22_targets_mc_worse": 10,
+  "q23_pairs_lists_differ": 1392,
+  "q23_same_prediction": 29,
+  "q23_near": 77,
+  "q23_same_at_bound": 29
+}

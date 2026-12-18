@@ -1,0 +1,7 @@
+{
+  "k_elbow": 15,
+  "k_silhouette": 5,
+  "k_selected": 15,
+  "beta": 40,
+  "top_k": 20
+}

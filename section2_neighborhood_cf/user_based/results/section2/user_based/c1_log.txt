@@ -1,0 +1,64 @@
+Train = 800167, test = 200042, users = 6040, items = 3706, targets = 30
+
+[Tasks 1-3] Top-10 positive neighbors computed for 30 targets and 3 methods
+Mean overlap of top-10 sets: raw/mc = 2.60, raw/pearson = 4.07, mc/pearson = 0.00
+Mean number of candidates tied at similarity 1.0: raw = 419.6, mc = 211.6, pearson = 136.9 (ties are broken by co-rated count, then user id)
+Mean co-rated items inside the top-10: raw = 4.1, mc = 2.9, pearson = 4.6
+
+[Task 4] Targets where at least one method pair keeps <= 5 of 10 neighbors: 30 of 30
+ target  group  overlap_raw_mc  overlap_raw_pe  overlap_mc_pe
+    831    low               0              10              0
+   1473   high               0               4              0
+   5338 medium               0               4              0
+   5745    low               0               4              0
+   5893 medium               0               1              0
+
+[Task 5] Worked examples saved to c1_worked_examples.txt (targets 831, 1473)
+
+[Tasks 6-7] MAE / RMSE / coverage (|E| = 1394 requested test pairs)
+                       scope               method  E_requested  P_predicted  coverage_%    MAE   RMSE  mean_neighbors_used
+       full predicted subset           raw_cosine         1394         1394       100.0 0.9034 1.1378               9.9857
+       full predicted subset mean_centered_cosine         1394         1394       100.0 0.7506 0.9524               9.9842
+       full predicted subset              pearson         1394         1394       100.0 0.7530 0.9620               9.9828
+common pairs (all 3 methods)           raw_cosine         1394         1394       100.0 0.9034 1.1378               9.9857
+common pairs (all 3 methods) mean_centered_cosine         1394         1394       100.0 0.7506 0.9524               9.9842
+common pairs (all 3 methods)              pearson         1394         1394       100.0 0.7530 0.9620               9.9828
+
+Common-pair MAE by activity group:
+method  mean_centered_cosine  pearson  raw_cosine
+group                                            
+high                  0.7581   0.7714      0.9785
+low                   0.7639   0.7281      0.7403
+medium                0.7172   0.7049      0.7424
+
+[Q2.1] Constructed: u=[5.0, 4.0, 5.0, 4.0], v=[4.0, 5.0, 4.0, 5.0]: raw cosine = 0.9756, Pearson = -1.0000
+Real pairs with co>=5, raw cosine >= 0.95 and Pearson <= -0.5: 1224 (of 133864 pairs with co>=5; pairs with raw>=0.95: 72254, of which Pearson < 0: 12588)
+ target  cand  co  mean_centered_cosine  pearson  raw_cosine
+   2605  2632 6.0               -0.5833     -1.0      0.9772
+   2592  2375 5.0                0.2638     -1.0      0.9766
+   2592  1892 6.0               -0.5682     -1.0      0.9782
+
+[Q2.2] Common pairs: raw has the smaller error on 41.0% of pairs, mean-centered on 59.0%
+Targets where mean-centering has HIGHER MAE than raw: 10 of 30
+      pairs  MAE_raw  MAE_mc  MAE_pe   group  mc_minus_raw
+user                                                      
+464      13   0.7524  0.9084  0.8749     low        0.1560
+1978     29   0.6485  0.7763  0.7371  medium        0.1279
+5745     15   0.7396  0.8635  0.7998     low        0.1240
+2874     26   0.5539  0.6599  0.6479     low        0.1060
+5338     21   0.6332  0.7125  0.7111  medium        0.0793
+Largest single-pair disadvantages of mean-centering for that target:
+ user  item  rating  pred_raw  pred_mc  k_raw  k_mc
+  464  1585       1     2.789    3.373     10    10
+  464  2324       5     4.900    4.332     10    10
+  464   246       4     3.899    3.337     10    10
+
+[Q2.3] Pairs with >= 2 neighbors under both methods: 1393; neighbor lists differ (identity or order) in 1392; identical predictions despite different lists: 29
+ user  item  rating  pred_mc  pred_pe  k_mc  k_pe                                            nb_mc                                            nb_pe
+ 1632  3433       1      1.0      1.0    10    10   513 5788 549 3201 3182 461 1447 4979 4169 5795   513 5788 3201 461 5795 549 3182 4169 2284 5954
+ 2102   473       1      1.0      1.0    10    10 2244 5367 4499 5795 1333 1613 3163 3910 3507 524 1596 5367 5795 1613 3163 2244 3507 3910 2106 524
+ 2106   528       1      1.0      1.0    10    10   1265 4957 710 1851 4736 2102 3343 524 1778 392     27 1265 4957 4736 3830 710 2102 392 524 1851
+Of those identical predictions, 29 sit on the clipping bounds (1 or 5); 0 are identical without clipping
+Different neighbor lists but |pred_mc - pred_pe| < 0.01: 77 pairs
+[Q2.3 constructed] s=(0.9, 0.5), deviations=(1.0, 1.0), mu_u=3.5: prediction = 4.5000
+[Q2.3 constructed] s=(0.5, 0.9), deviations=(1.0, 1.0), mu_u=3.5: prediction = 4.5000

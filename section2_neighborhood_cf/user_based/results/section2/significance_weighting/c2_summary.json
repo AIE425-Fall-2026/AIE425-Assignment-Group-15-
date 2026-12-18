@@ -1,0 +1,7 @@
+{
+  "selected_beta": {
+    "raw_cosine": "b40",
+    "mean_centered_cosine": "b40",
+    "pearson": "b40"
+  }
+}

@@ -1,0 +1,132 @@
+Validation split (seed 425): training subset = 640134, validation = 160033; validation pairs of the 30 targets = 1079
+[full training] model fitted: 800167 ratings, 6040 users, 3706 items
+
+[Task 2] Overlap distribution over 175361 target-candidate pairs: percentiles 10/25/50/75/90/99 = 2, 5, 11, 23, 45, 137, max = 458
+ beta  share_pairs_co_ge_beta_%  share_pairs_discounted_%  mean_discount_factor
+    5                    76.336                    23.664                 0.883
+   10                    54.169                    45.831                 0.752
+   20                    30.422                    69.578                 0.574
+   40                    12.429                    87.571                 0.383
+
+[Tasks 3-4] Percentage of the top-10 neighbors replaced after discounting (mean over 30 targets)
+method  mean_centered_cosine  pearson  raw_cosine
+beta                                             
+5                       85.7     56.0        67.3
+10                     100.0     97.3        99.7
+20                     100.0    100.0       100.0
+40                     100.0    100.0       100.0
+Mean co-rated items inside the top-10 (before -> after, beta = 20): mc 2.9 -> 23.9; pe 4.6 -> 24.3; raw 4.1 -> 25.2
+[training subset (80%)] model fitted: 640134 ratings, 6040 users, 3668 items
+
+[Task 7] Validation metrics (1079 validation pairs of the targets)
+              method setting    P  coverage_%    MAE   RMSE  mean_neighbors
+          raw_cosine    none 1079       100.0 0.9847 1.2325          9.9787
+          raw_cosine      b5 1079       100.0 0.9634 1.2111          9.9787
+          raw_cosine     b10 1079       100.0 0.9553 1.2070          9.9787
+          raw_cosine     b20 1079       100.0 0.9534 1.1970          9.9787
+          raw_cosine     b40 1079       100.0 0.9319 1.1793          9.9787
+mean_centered_cosine    none 1079       100.0 0.8250 1.0551          9.9778
+mean_centered_cosine      b5 1079       100.0 0.7954 1.0264          9.9778
+mean_centered_cosine     b10 1079       100.0 0.7825 1.0097          9.9778
+mean_centered_cosine     b20 1079       100.0 0.7801 1.0059          9.9778
+mean_centered_cosine     b40 1079       100.0 0.7717 0.9949          9.9778
+             pearson    none 1079       100.0 0.8176 1.0465          9.9741
+             pearson      b5 1079       100.0 0.8101 1.0382          9.9741
+             pearson     b10 1079       100.0 0.7959 1.0226          9.9741
+             pearson     b20 1079       100.0 0.7908 1.0234          9.9741
+             pearson     b40 1079       100.0 0.7813 1.0089          9.9741
+  selected for raw_cosine: b40 (validation MAE 0.9319 vs 0.9847 undiscounted)
+  selected for mean_centered_cosine: b40 (validation MAE 0.7717 vs 0.8250 undiscounted)
+  selected for pearson: b40 (validation MAE 0.7813 vs 0.8176 undiscounted)
+
+[Tasks 5-6] Test metrics for every threshold (|E| = 1394 requested pairs)
+              method setting    P  coverage_%    MAE   RMSE  mean_neighbors
+          raw_cosine    none 1394       100.0 0.9034 1.1378          9.9857
+          raw_cosine      b5 1394       100.0 0.9029 1.1367          9.9857
+          raw_cosine     b10 1394       100.0 0.9005 1.1377          9.9857
+          raw_cosine     b20 1394       100.0 0.9029 1.1355          9.9857
+          raw_cosine     b40 1394       100.0 0.8926 1.1259          9.9857
+mean_centered_cosine    none 1394       100.0 0.7506 0.9524          9.9842
+mean_centered_cosine      b5 1394       100.0 0.7407 0.9449          9.9842
+mean_centered_cosine     b10 1394       100.0 0.7291 0.9311          9.9842
+mean_centered_cosine     b20 1394       100.0 0.7183 0.9232          9.9842
+mean_centered_cosine     b40 1394       100.0 0.7124 0.9189          9.9842
+             pearson    none 1394       100.0 0.7530 0.9620          9.9828
+             pearson      b5 1394       100.0 0.7394 0.9499          9.9828
+             pearson     b10 1394       100.0 0.7357 0.9438          9.9828
+             pearson     b20 1394       100.0 0.7213 0.9289          9.9828
+             pearson     b40 1394       100.0 0.7218 0.9361          9.9828
+
+Test result with the beta selected on validation data:
+              method selected  MAE_before  MAE_after  RMSE_before  RMSE_after  coverage_before  coverage_after
+          raw_cosine      b40      0.9034     0.8926       1.1378      1.1259            100.0           100.0
+mean_centered_cosine      b40      0.7506     0.7124       0.9524      0.9189            100.0           100.0
+             pearson      b40      0.7530     0.7218       0.9620      0.9361            100.0           100.0
+
+[Task 8] Examples saved (c2_examples_better_worse.csv, c2_examples_detail.txt)
+              method     kind  user  item  rating  pred_before  pred_after
+          raw_cosine improved  2605   288       4        2.498       4.100
+          raw_cosine improved    11  1089       5        3.299       4.600
+          raw_cosine worsened  2247  2571       5        4.900       3.498
+          raw_cosine worsened    11  1673       3        3.399       4.700
+mean_centered_cosine improved  2605  2338       2        3.633       2.137
+mean_centered_cosine improved   513   592       4        2.401       3.823
+mean_centered_cosine worsened  2106  2718       1        1.240       2.744
+mean_centered_cosine worsened  2247  2571       5        4.985       3.703
+             pearson improved  1920   260       5        3.353       4.766
+             pearson improved  2605  2571       5        3.643       5.000
+             pearson worsened  5622  1394       3        3.415       5.000
+             pearson worsened  3663  1210       3        2.890       4.277
+Share of test pairs improved / worsened / unchanged at the selected beta:
+              method  beta  improved_%  worsened_%  unchanged_%
+          raw_cosine    40        50.9        47.9          1.1
+mean_centered_cosine    40        51.0        45.1          3.9
+             pearson    40        49.8        45.3          4.9
+
+[Task 9] Negative / undefined similarities among target-candidate pairs
+              method  pairs  undefined_%  negative_%  zero_%  positive_%  min_similarity  mean_|DS|/|s|_negatives_b5  mean_|DS|/|s|_negatives_b10  mean_|DS|/|s|_negatives_b20  mean_|DS|/|s|_negatives_b40
+          raw_cosine 175361        0.000       0.000   0.000     100.000           0.385                         NaN                          NaN                          NaN                          NaN
+mean_centered_cosine 175361        0.152      30.183   0.078      69.587          -1.000                       0.836                        0.673                        0.474                        0.289
+             pearson 175361       12.534      26.123   2.864      58.479          -1.000                       0.934                        0.784                        0.567                        0.352
+
+[Q2.4] Examples (negative similarity before / after discounting):
+ target  candidate               method  co       s  DS_b10  DS_b20
+     11         47 mean_centered_cosine   6 -0.6228 -0.3737 -0.1868
+     11         89 mean_centered_cosine   4 -0.9414 -0.3766 -0.1883
+     11        144 mean_centered_cosine   3 -0.9326 -0.2798 -0.1399
+     23          3 mean_centered_cosine   5 -0.9426 -0.4713 -0.2357
+     23         16 mean_centered_cosine   5 -0.6768 -0.3384 -0.1692
+     11         14              pearson   4 -0.5659 -0.2264 -0.1132
+     11         47              pearson   6 -0.7222 -0.4333 -0.2167
+     11         54              pearson   4 -0.5774 -0.2309 -0.1155
+     23          3              pearson   5 -0.8452 -0.4226 -0.2113
+     23          6              pearson   6 -0.5423 -0.3254 -0.1627
+Constructed: s = -0.8, co = 5, beta = 10 -> DS = -0.40 (|DS| smaller, value larger)
+
+[Q2.5] Coverage if neighbors with fewer than beta common items are removed (beta = 0 means no removal)
+method  mean_centered_cosine  pearson  raw_cosine
+beta                                             
+0                      100.0    100.0       100.0
+5                      100.0    100.0       100.0
+10                     100.0    100.0       100.0
+20                     100.0    100.0       100.0
+40                      97.8     97.8        97.8
+Mean number of usable neighbors per requested pair:
+method  mean_centered_cosine  pearson  raw_cosine
+beta                                             
+0                       9.98     9.98        9.99
+5                       9.98     9.98        9.99
+10                      9.98     9.98        9.99
+20                      9.98     9.98        9.98
+40                      9.60     9.61        9.66
+
+[Q2.7 constructed] beta = 20: neighbor A s = 0.95 with 3 common items -> DS = 0.1425; neighbor B s = 0.80 with 40 common items -> DS = 0.8000
+   weight share before: A = 0.543, B = 0.457; after: A = 0.151, B = 0.849
+Real data: at beta = 20 the share of top-10 neighbors replaced is raw 100.0%, mc 100.0%, pe 100.0%
+Targets with a flip (lower original similarity, higher DS, enters the top-10 at beta = 20; mean-centered cosine): 30
+ target  A_user  A_s  A_co  A_DS  B_user    B_s  B_co   B_DS
+   2477      27  1.0     7  0.35    5948 0.7802    20 0.7802
+    464    2121  1.0     3  0.15    2691 0.6762    27 0.6762
+   5622     586  1.0     5  0.25    4918 0.7722    18 0.6950
+   3663    3324  1.0     3  0.15    5492 0.7080    21 0.7080
+   2874     951  1.0     4  0.20    4917 0.5945    21 0.5945

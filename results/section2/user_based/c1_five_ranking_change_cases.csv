@@ -1,0 +1,6 @@
+target,group,overlap_raw_mc,overlap_raw_pe,overlap_mc_pe,min_overlap,raw_top10_mean_co,mc_top10_mean_co,pe_top10_mean_co,raw_n_tied_at_1,mc_n_tied_at_1,pe_n_tied_at_1
+831,low,0,10,0,0,6.0,2.8,6.0,981,497,223
+1473,high,0,4,0,0,4.3,2.7,4.4,431,217,228
+5338,medium,0,4,0,0,4.6,2.4,5.0,892,404,214
+5745,low,0,4,0,0,4.4,2.6,5.0,399,161,136
+5893,medium,0,1,0,0,3.1,2.1,4.0,708,342,187

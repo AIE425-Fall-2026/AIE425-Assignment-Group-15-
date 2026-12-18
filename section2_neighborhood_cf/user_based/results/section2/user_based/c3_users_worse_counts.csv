@@ -1,0 +1,4 @@
+method,users,worse_k5_to_k10,worse_k10_to_k20,worse_k20_to_k40,worse_k5_to_k40,worse_k10_to_k40
+raw_cosine,30,9,13,14,9,11
+mean_centered_cosine,30,12,13,18,12,12
+pearson,30,14,15,18,12,16

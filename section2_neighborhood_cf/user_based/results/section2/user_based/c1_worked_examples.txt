@@ -1,0 +1,85 @@
+WORKED EXAMPLES (Task 5)
+========================
+
+##### CASE: target 831 #####
+Top-10 under raw_cosine: 662 (1.000, co=8), 1078 (1.000, co=7), 4835 (1.000, co=7), 613 (1.000, co=6), 4468 (1.000, co=6), 5845 (1.000, co=6), 525 (1.000, co=5), 1197 (1.000, co=5), 1684 (1.000, co=5), 1815 (1.000, co=5)
+Top-10 under mean_centered_cosine: 1938 (1.000, co=4), 1378 (1.000, co=3), 3120 (1.000, co=3), 3874 (1.000, co=3), 4862 (1.000, co=3), 5407 (1.000, co=3), 5631 (1.000, co=3), 40 (1.000, co=2), 70 (1.000, co=2), 328 (1.000, co=2)
+Top-10 under pearson: 662 (1.000, co=8), 1078 (1.000, co=7), 4835 (1.000, co=7), 613 (1.000, co=6), 4468 (1.000, co=6), 5845 (1.000, co=6), 525 (1.000, co=5), 1197 (1.000, co=5), 1684 (1.000, co=5), 1815 (1.000, co=5)
+
+--- Example A: best neighbor under RAW cosine (user 662) ---
+Target user 831 (complete mean mu_u = 4.1489, 47 training ratings)
+Neighbor   662 (complete mean mu_v = 3.1683, 101 training ratings)
+Co-rated items: 8
+Means over the common items only: target = 3.8750, neighbor = 3.8750
+  item  r_u  r_v |  r_u-mu_u  r_v-mu_v | r_u-mean_I r_v-mean_I
+   480    4    4 |    -0.149     0.832 |      0.125      0.125
+   661    4    4 |    -0.149     0.832 |      0.125      0.125
+  1282    4    4 |    -0.149     0.832 |      0.125      0.125
+  1580    4    4 |    -0.149     0.832 |      0.125      0.125
+  2139    3    3 |    -1.149    -0.168 |     -0.875     -0.875
+  2291    4    4 |    -0.149     0.832 |      0.125      0.125
+  2791    3    3 |    -1.149    -0.168 |     -0.875     -0.875
+  2858    5    5 |     0.851     1.832 |      1.125      1.125
+Raw cosine  = 123.000 / (11.0905 x 11.0905) = 1.0000
+Mean-centered cosine = 1.3263 / (1.8642 x 2.6211) = 0.2714
+Pearson     = 2.8750 / (1.6956 x 1.6956) = 1.0000
+  rank of neighbor 662 under raw_cosine: 1 (similarity 1.0000)
+  rank of neighbor 662 under mean_centered_cosine: 2613 (similarity 0.2714)
+  rank of neighbor 662 under pearson: 1 (similarity 1.0000)
+
+--- Example B: best neighbor under MEAN-CENTERED cosine (user 1938) ---
+Target user 831 (complete mean mu_u = 4.1489, 47 training ratings)
+Neighbor   1938 (complete mean mu_v = 3.1348, 141 training ratings)
+Co-rated items: 4
+Means over the common items only: target = 4.0000, neighbor = 3.0000
+  item  r_u  r_v |  r_u-mu_u  r_v-mu_v | r_u-mean_I r_v-mean_I
+   480    4    3 |    -0.149    -0.135 |      0.000      0.000
+   661    4    3 |    -0.149    -0.135 |      0.000      0.000
+  1282    4    3 |    -0.149    -0.135 |      0.000      0.000
+  1580    4    3 |    -0.149    -0.135 |      0.000      0.000
+Raw cosine  = 48.000 / (8.0000 x 6.0000) = 1.0000
+Mean-centered cosine = 0.0803 / (0.2979 x 0.2695) = 1.0000
+Pearson     = UNDEFINED (zero variance on the common items, or fewer than 2 common items; not set to 0)
+  rank of neighbor 1938 under raw_cosine: 20 (similarity 1.0000)
+  rank of neighbor 1938 under mean_centered_cosine: 1 (similarity 1.0000)
+  rank of neighbor 1938 under pearson: not positive / undefined (similarity nan)
+
+##### CASE: target 1473 #####
+Top-10 under raw_cosine: 375 (1.000, co=6), 1008 (1.000, co=5), 388 (1.000, co=4), 1014 (1.000, co=4), 2285 (1.000, co=4), 2477 (1.000, co=4), 3049 (1.000, co=4), 3181 (1.000, co=4), 3223 (1.000, co=4), 3357 (1.000, co=4)
+Top-10 under mean_centered_cosine: 135 (1.000, co=3), 503 (1.000, co=3), 790 (1.000, co=3), 3440 (1.000, co=3), 4228 (1.000, co=3), 4781 (1.000, co=3), 4838 (1.000, co=3), 37 (1.000, co=2), 39 (1.000, co=2), 61 (1.000, co=2)
+Top-10 under pearson: 375 (1.000, co=6), 738 (1.000, co=5), 1008 (1.000, co=5), 74 (1.000, co=4), 388 (1.000, co=4), 443 (1.000, co=4), 483 (1.000, co=4), 1014 (1.000, co=4), 1239 (1.000, co=4), 1515 (1.000, co=4)
+
+--- Example A: best neighbor under RAW cosine (user 375) ---
+Target user 1473 (complete mean mu_u = 2.9497, 199 training ratings)
+Neighbor   375 (complete mean mu_v = 3.9167, 36 training ratings)
+Co-rated items: 6
+Means over the common items only: target = 3.8333, neighbor = 3.8333
+  item  r_u  r_v |  r_u-mu_u  r_v-mu_v | r_u-mean_I r_v-mean_I
+   924    3    3 |     0.050    -0.917 |     -0.833     -0.833
+  1196    4    4 |     1.050     0.083 |      0.167      0.167
+  1952    4    4 |     1.050     0.083 |      0.167      0.167
+  1954    4    4 |     1.050     0.083 |      0.167      0.167
+  2028    4    4 |     1.050     0.083 |      0.167      0.167
+  3578    4    4 |     1.050     0.083 |      0.167      0.167
+Raw cosine  = 89.000 / (9.4340 x 9.4340) = 1.0000
+Mean-centered cosine = 0.3915 / (2.3490 x 0.9354) = 0.1782
+Pearson     = 0.8333 / (0.9129 x 0.9129) = 1.0000
+  rank of neighbor 375 under raw_cosine: 1 (similarity 1.0000)
+  rank of neighbor 375 under mean_centered_cosine: 3826 (similarity 0.1782)
+  rank of neighbor 375 under pearson: 1 (similarity 1.0000)
+
+--- Example B: best neighbor under MEAN-CENTERED cosine (user 135) ---
+Target user 1473 (complete mean mu_u = 2.9497, 199 training ratings)
+Neighbor   135 (complete mean mu_v = 3.5714, 56 training ratings)
+Co-rated items: 3
+Means over the common items only: target = 4.0000, neighbor = 5.0000
+  item  r_u  r_v |  r_u-mu_u  r_v-mu_v | r_u-mean_I r_v-mean_I
+  1127    4    5 |     1.050     1.429 |      0.000      0.000
+  1197    4    5 |     1.050     1.429 |      0.000      0.000
+  1210    4    5 |     1.050     1.429 |      0.000      0.000
+Raw cosine  = 60.000 / (6.9282 x 8.6603) = 1.0000
+Mean-centered cosine = 4.5011 / (1.8191 x 2.4744) = 1.0000
+Pearson     = UNDEFINED (zero variance on the common items, or fewer than 2 common items; not set to 0)
+  rank of neighbor 135 under raw_cosine: 14 (similarity 1.0000)
+  rank of neighbor 135 under mean_centered_cosine: 1 (similarity 1.0000)
+  rank of neighbor 135 under pearson: not positive / undefined (similarity nan)

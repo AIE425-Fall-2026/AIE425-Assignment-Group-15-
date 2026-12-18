@@ -1,0 +1,4 @@
+method,mean_positive_candidates,min,max
+raw_cosine,5845.366666666667,5117,6038
+mean_centered_cosine,4067.6,2885,5163
+pearson,3418.3,1868,5111

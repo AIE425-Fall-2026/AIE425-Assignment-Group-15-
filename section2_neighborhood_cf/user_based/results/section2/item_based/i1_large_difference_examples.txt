@@ -1,0 +1,166 @@
+LARGE DIFFERENCES BETWEEN THE METHODS (the 4 largest, plus the 2 largest where the item-based method is closer)
+
+== user 1069 (mean 2.86, sd 1.43, 481 training ratings), item 2699 Arachnophobia (1990) (1096 training ratings): true 3, item-based 3.807, user-based 2.269, closer: user-based
+  item-based neighbors (item, title, s, common raters, user's rating, deviation from the user's mean):
+    106 Nobody Loves Me (Keiner liebt mich) (1994) | s = 1.000 | co = 1 | r = 5 | dev = +2.14
+    1369 I Can't Sleep (J'ai pas sommeil) (1994) | s = 1.000 | co = 1 | r = 5 | dev = +2.14
+    1543 Designated Mourner, The (1997) | s = 1.000 | co = 1 | r = 4 | dev = +1.14
+    2192 See the Sea (Regarde la mer) (1997) | s = 1.000 | co = 1 | r = 2 | dev = -0.86
+    2673 Eternity and a Day (Mia eoniotita ke mia mera ) (1998) | s = 1.000 | co = 1 | r = 5 | dev = +2.14
+    1522 Ripe (1996) | s = 0.917 | co = 3 | r = 3 | dev = +0.14
+    2691 Legend of 1900, The (Leggenda del pianista sull'oceano) (1998) | s = 0.912 | co = 6 | r = 2 | dev = -0.86
+    59 Confessional, The (Le Confessionnal) (1995) | s = 0.902 | co = 3 | r = 3 | dev = +0.14
+    2557 I Stand Alone (Seul contre tous) (1998) | s = 0.830 | co = 2 | r = 5 | dev = +2.14
+    283 New Jersey Drive (1995) | s = 0.821 | co = 6 | r = 4 | dev = +1.14
+  user-based neighbors (user, DS, common items, rating of the item, deviation):
+    2854 | DS = 0.556 | co = 36 | r = 2 | dev = -1.15
+    3934 | DS = 0.553 | co = 50 | r = 3 | dev = +0.41
+    1635 | DS = 0.460 | co = 68 | r = 3 | dev = -0.80
+    4454 | DS = 0.457 | co = 46 | r = 3 | dev = +0.32
+    1264 | DS = 0.435 | co = 108 | r = 4 | dev = +0.39
+    4964 | DS = 0.435 | co = 62 | r = 1 | dev = -2.55
+    4381 | DS = 0.427 | co = 47 | r = 2 | dev = -1.50
+    5888 | DS = 0.422 | co = 45 | r = 1 | dev = -2.19
+    392 | DS = 0.421 | co = 51 | r = 2 | dev = -1.48
+    3283 | DS = 0.420 | co = 35 | r = 5 | dev = +1.42
+    474 | DS = 0.414 | co = 60 | r = 3 | dev = -0.36
+    4447 | DS = 0.410 | co = 55 | r = 2 | dev = -1.09
+    4508 | DS = 0.403 | co = 131 | r = 4 | dev = +0.93
+    1636 | DS = 0.380 | co = 45 | r = 1 | dev = -1.73
+    1099 | DS = 0.378 | co = 41 | r = 2 | dev = -1.47
+    2872 | DS = 0.375 | co = 95 | r = 4 | dev = +0.28
+    4543 | DS = 0.372 | co = 131 | r = 4 | dev = +0.68
+    5312 | DS = 0.370 | co = 74 | r = 4 | dev = +0.12
+    3128 | DS = 0.368 | co = 40 | r = 2 | dev = -1.48
+    4568 | DS = 0.364 | co = 39 | r = 3 | dev = -0.59
+
+== user 4161 (mean 2.48, sd 1.26, 368 training ratings), item 3797 In Crowd, The (2000) (24 training ratings): true 2, item-based 2.700, user-based 1.203, closer: item-based
+  item-based neighbors (item, title, s, common raters, user's rating, deviation from the user's mean):
+    1523 Truth or Consequences, N.M. (1997) | s = 1.000 | co = 2 | r = 2 | dev = -0.48
+    315 Specialist, The (1994) | s = 1.000 | co = 1 | r = 2 | dev = -0.48
+    922 Sunset Blvd. (a.k.a. Sunset Boulevard) (1950) | s = 1.000 | co = 1 | r = 5 | dev = +2.52
+    1267 Manchurian Candidate, The (1962) | s = 1.000 | co = 1 | r = 5 | dev = +2.52
+    1475 Kama Sutra: A Tale of Love (1996) | s = 1.000 | co = 1 | r = 4 | dev = +1.52
+    1599 Steel (1997) | s = 1.000 | co = 1 | r = 1 | dev = -1.48
+    2275 Six-String Samurai (1998) | s = 1.000 | co = 1 | r = 1 | dev = -1.48
+    2290 Stardust Memories (1980) | s = 1.000 | co = 1 | r = 3 | dev = +0.52
+    2460 Texas Chainsaw Massacre 2, The (1986) | s = 1.000 | co = 1 | r = 1 | dev = -1.48
+    2949 Dr. No (1962) | s = 1.000 | co = 1 | r = 3 | dev = +0.52
+  user-based neighbors (user, DS, common items, rating of the item, deviation):
+    2106 | DS = 0.571 | co = 102 | r = 1 | dev = -1.24
+    2419 | DS = 0.529 | co = 74 | r = 2 | dev = -1.32
+    752 | DS = 0.503 | co = 138 | r = 1 | dev = -1.83
+    1137 | DS = 0.481 | co = 74 | r = 3 | dev = -0.75
+    1399 | DS = 0.429 | co = 65 | r = 2 | dev = -1.66
+    1755 | DS = 0.398 | co = 50 | r = 1 | dev = -2.55
+    2077 | DS = 0.348 | co = 113 | r = 1 | dev = -2.21
+    3934 | DS = 0.347 | co = 90 | r = 3 | dev = +0.41
+    1509 | DS = 0.328 | co = 77 | r = 1 | dev = -2.01
+    4117 | DS = 0.300 | co = 68 | r = 4 | dev = -0.10
+    1941 | DS = 0.286 | co = 163 | r = 3 | dev = -0.05
+    1676 | DS = 0.286 | co = 115 | r = 2 | dev = -1.48
+    57 | DS = 0.272 | co = 14 | r = 1 | dev = -1.96
+    1851 | DS = 0.256 | co = 78 | r = 2 | dev = -0.67
+    3526 | DS = 0.230 | co = 152 | r = 2 | dev = -0.83
+    531 | DS = 0.191 | co = 103 | r = 1 | dev = -2.15
+    3850 | DS = 0.174 | co = 82 | r = 3 | dev = -0.87
+    3792 | DS = 0.150 | co = 122 | r = 2 | dev = -1.59
+    4062 | DS = 0.101 | co = 70 | r = 2 | dev = -1.43
+    4085 | DS = 0.070 | co = 110 | r = 4 | dev = +0.40
+
+== user 3959 (mean 2.59, sd 1.37, 17 training ratings), item 3797 In Crowd, The (2000) (24 training ratings): true 1, item-based 3.193, user-based 1.768, closer: user-based
+  item-based neighbors (item, title, s, common raters, user's rating, deviation from the user's mean):
+    3567 Bossa Nova (1999) | s = 1.000 | co = 1 | r = 5 | dev = +2.41
+    3719 Love's Labour's Lost (2000) | s = 1.000 | co = 1 | r = 4 | dev = +1.41
+    1272 Patton (1970) | s = 0.814 | co = 2 | r = 3 | dev = +0.41
+    3717 Gone in 60 Seconds (2000) | s = 0.598 | co = 16 | r = 3 | dev = +0.41
+    3826 Hollow Man (2000) | s = 0.530 | co = 14 | r = 1 | dev = -1.59
+    3616 Loser (2000) | s = 0.480 | co = 10 | r = 4 | dev = +1.41
+    3752 Me, Myself and Irene (2000) | s = 0.363 | co = 9 | r = 1 | dev = -1.59
+    3615 Dinosaur (2000) | s = 0.360 | co = 6 | r = 2 | dev = -0.59
+    3753 Patriot, The (2000) | s = 0.293 | co = 16 | r = 3 | dev = +0.41
+    3564 Flintstones in Viva Rock Vegas, The (2000) | s = 0.130 | co = 4 | r = 1 | dev = -1.59
+  user-based neighbors (user, DS, common items, rating of the item, deviation):
+    752 | DS = 0.128 | co = 10 | r = 1 | dev = -1.83
+    3934 | DS = 0.106 | co = 6 | r = 3 | dev = +0.41
+    1941 | DS = 0.092 | co = 9 | r = 3 | dev = -0.05
+    1137 | DS = 0.073 | co = 11 | r = 3 | dev = -0.75
+    4117 | DS = 0.068 | co = 3 | r = 4 | dev = -0.10
+    531 | DS = 0.056 | co = 8 | r = 1 | dev = -2.15
+    3850 | DS = 0.054 | co = 4 | r = 3 | dev = -0.87
+    2106 | DS = 0.048 | co = 2 | r = 1 | dev = -1.24
+    4085 | DS = 0.030 | co = 5 | r = 4 | dev = +0.40
+    1676 | DS = 0.028 | co = 10 | r = 2 | dev = -1.48
+    1851 | DS = 0.025 | co = 8 | r = 2 | dev = -0.67
+    1399 | DS = 0.024 | co = 7 | r = 2 | dev = -1.66
+    721 | DS = 0.022 | co = 8 | r = 3 | dev = -0.56
+    3792 | DS = 0.019 | co = 6 | r = 2 | dev = -1.59
+    2077 | DS = 0.017 | co = 6 | r = 1 | dev = -2.21
+
+== user 4979 (mean 3.03, sd 1.40, 699 training ratings), item 2699 Arachnophobia (1990) (1096 training ratings): true 4, item-based 1.207, user-based 2.594, closer: user-based
+  item-based neighbors (item, title, s, common raters, user's rating, deviation from the user's mean):
+    1822 Meet the Deedles (1998) | s = 0.623 | co = 10 | r = 1 | dev = -2.03
+    3938 Slumber Party Massacre, The (1982) | s = 0.569 | co = 9 | r = 1 | dev = -2.03
+    3774 House Party 2 (1991) | s = 0.561 | co = 28 | r = 3 | dev = -0.03
+    3025 Rough Night in Jericho (1967) | s = 0.556 | co = 4 | r = 1 | dev = -2.03
+    3941 Sorority House Massacre (1986) | s = 0.549 | co = 5 | r = 1 | dev = -2.03
+    3394 Blind Date (1987) | s = 0.543 | co = 66 | r = 1 | dev = -2.03
+    3940 Slumber Party Massacre III, The (1990) | s = 0.520 | co = 5 | r = 1 | dev = -2.03
+    3058 Ape, The (1940) | s = 0.510 | co = 3 | r = 1 | dev = -2.03
+    3043 Meatballs 4 (1992) | s = 0.490 | co = 16 | r = 1 | dev = -2.03
+    2649 Son of Frankenstein (1939) | s = 0.489 | co = 19 | r = 1 | dev = -2.03
+  user-based neighbors (user, DS, common items, rating of the item, deviation):
+    3605 | DS = 0.681 | co = 43 | r = 4 | dev = -0.06
+    4040 | DS = 0.668 | co = 68 | r = 3 | dev = +0.00
+    3353 | DS = 0.642 | co = 112 | r = 3 | dev = -0.88
+    3422 | DS = 0.640 | co = 151 | r = 3 | dev = +0.34
+    186 | DS = 0.639 | co = 42 | r = 3 | dev = -1.25
+    179 | DS = 0.635 | co = 42 | r = 2 | dev = -0.64
+    2537 | DS = 0.612 | co = 210 | r = 3 | dev = -0.06
+    5389 | DS = 0.601 | co = 62 | r = 3 | dev = -0.36
+    4409 | DS = 0.601 | co = 34 | r = 5 | dev = +1.23
+    4977 | DS = 0.596 | co = 67 | r = 3 | dev = -0.04
+    4858 | DS = 0.591 | co = 36 | r = 3 | dev = -1.05
+    658 | DS = 0.577 | co = 42 | r = 3 | dev = -0.12
+    3401 | DS = 0.575 | co = 290 | r = 3 | dev = +0.05
+    1800 | DS = 0.571 | co = 87 | r = 3 | dev = -0.65
+    170 | DS = 0.558 | co = 35 | r = 3 | dev = -0.97
+    5187 | DS = 0.556 | co = 49 | r = 1 | dev = -2.59
+    4489 | DS = 0.555 | co = 156 | r = 4 | dev = +0.01
+    5329 | DS = 0.549 | co = 163 | r = 3 | dev = -1.15
+    2944 | DS = 0.549 | co = 61 | r = 4 | dev = -0.22
+    3333 | DS = 0.547 | co = 60 | r = 3 | dev = -0.54
+
+== user 3669 (mean 3.19, sd 1.26, 347 training ratings), item 1258 Shining, The (1980) (869 training ratings): true 5, item-based 4.902, user-based 3.537, closer: item-based
+  item-based neighbors (item, title, s, common raters, user's rating, deviation from the user's mean):
+    858 Godfather, The (1972) | s = 0.519 | co = 440 | r = 5 | dev = +1.81
+    1222 Full Metal Jacket (1987) | s = 0.514 | co = 380 | r = 5 | dev = +1.81
+    1213 GoodFellas (1990) | s = 0.503 | co = 360 | r = 5 | dev = +1.81
+    593 Silence of the Lambs, The (1991) | s = 0.491 | co = 520 | r = 5 | dev = +1.81
+    1997 Exorcist, The (1973) | s = 0.464 | co = 379 | r = 4 | dev = +0.81
+    296 Pulp Fiction (1994) | s = 0.463 | co = 456 | r = 5 | dev = +1.81
+    318 Shawshank Redemption, The (1994) | s = 0.462 | co = 448 | r = 5 | dev = +1.81
+    2329 American History X (1998) | s = 0.445 | co = 177 | r = 5 | dev = +1.81
+    111 Taxi Driver (1976) | s = 0.444 | co = 306 | r = 5 | dev = +1.81
+    16 Casino (1995) | s = 0.444 | co = 169 | r = 5 | dev = +1.81
+  user-based neighbors (user, DS, common items, rating of the item, deviation):
+    2244 | DS = 0.683 | co = 75 | r = 4 | dev = +0.74
+    181 | DS = 0.635 | co = 108 | r = 4 | dev = +0.43
+    2279 | DS = 0.632 | co = 53 | r = 3 | dev = -0.67
+    1611 | DS = 0.629 | co = 119 | r = 5 | dev = +1.44
+    4416 | DS = 0.612 | co = 64 | r = 4 | dev = +0.01
+    284 | DS = 0.611 | co = 88 | r = 3 | dev = +0.02
+    4496 | DS = 0.607 | co = 44 | r = 5 | dev = +1.17
+    4656 | DS = 0.603 | co = 70 | r = 4 | dev = +0.07
+    2129 | DS = 0.598 | co = 77 | r = 4 | dev = +0.76
+    4957 | DS = 0.597 | co = 183 | r = 3 | dev = -0.18
+    3961 | DS = 0.596 | co = 46 | r = 4 | dev = +0.54
+    1820 | DS = 0.593 | co = 92 | r = 4 | dev = +0.28
+    1755 | DS = 0.592 | co = 70 | r = 3 | dev = -0.55
+    139 | DS = 0.586 | co = 54 | r = 4 | dev = +0.14
+    4514 | DS = 0.585 | co = 34 | r = 3 | dev = -0.46
+    505 | DS = 0.581 | co = 36 | r = 4 | dev = -0.16
+    1842 | DS = 0.571 | co = 104 | r = 5 | dev = +0.87
+    1010 | DS = 0.567 | co = 210 | r = 5 | dev = +2.54
+    2402 | DS = 0.566 | co = 102 | r = 3 | dev = -0.31
+    3942 | DS = 0.563 | co = 144 | r = 3 | dev = +0.32
